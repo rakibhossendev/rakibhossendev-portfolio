@@ -3,25 +3,27 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ─── Brand Design Tokens ─────────────────────────────────────────────── */
+/* ─── Brand Design Tokens (Minimalistic White & Pink) ──────────────────── */
 :root {
   /* Brand */
-  --brand: #111c44;
-  --brand-light: #1a2a60;
-  --brand-lighter: #243580;
-  --brand-accent: #4f6ef7;
-  --brand-glow: rgba(79, 110, 247, 0.15);
+  --brand: #18181b;
+  --brand-light: #27272a;
+  --brand-lighter: #f472b6;
+  --brand-accent: #ec4899;
+  --brand-accent-hover: #db2777;
+  --brand-secondary: #fce7f3;
+  --brand-glow: rgba(236, 72, 153, 0.14);
 
   /* Neutrals */
-  --bg: #070b1a;
-  --bg-secondary: #0d1330;
-  --bg-card: #0f1535;
-  --bg-card-hover: #162040;
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-accent: rgba(79, 110, 247, 0.25);
-  --text-primary: #f0f2ff;
-  --text-secondary: #8892b0;
-  --text-muted: #4a5570;
+  --bg: #ffffff;
+  --bg-secondary: #fafafa;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fdf2f8;
+  --border-subtle: #e4e4e7;
+  --border-accent: rgba(236, 72, 153, 0.35);
+  --text-primary: #18181b;
+  --text-secondary: #71717a;
+  --text-muted: #a1a1aa;
 
   /* Shadcn compat */
   --background: var(--bg);
@@ -36,18 +38,19 @@
   --secondary-foreground: var(--text-secondary);
   --muted: var(--bg-secondary);
   --muted-foreground: var(--text-secondary);
-  --accent: var(--brand-lighter);
+  --accent: var(--brand-secondary);
   --accent-foreground: var(--text-primary);
   --destructive: oklch(0.577 0.245 27.325);
   --border: var(--border-subtle);
-  --input: rgba(255, 255, 255, 0.08);
+  --input: var(--border-subtle);
   --ring: var(--brand-accent);
-  --radius: 0.75rem;
+  --radius: 0.625rem;
 }
 
 @theme inline {
   --font-sans: var(--font-inter);
   --font-heading: var(--font-montserrat);
+  --font-mono: var(--font-jetbrains-mono);
   --color-background: var(--bg);
   --color-foreground: var(--text-primary);
   --color-card: var(--bg-card);
@@ -60,9 +63,9 @@
   --color-ring: var(--brand-accent);
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1rem;
 }
 
 /* ─── Base Styles ──────────────────────────────────────────────────────── */
@@ -83,11 +86,10 @@
     background-color: var(--bg);
     color: var(--text-primary);
     font-family: var(--font-sans), system-ui, sans-serif;
-    line-height: 1.6;
+    line-height: 1.65;
     overflow-x: hidden;
   }
 
-  /* Headings use the display face; sizes/weights stay per-component. */
   h1,
   h2,
   h3,
@@ -95,8 +97,8 @@
   h5,
   h6 {
     font-family: var(--font-heading), var(--font-sans), system-ui, sans-serif;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
   }
 
   h1,
@@ -107,12 +109,13 @@
   /* Scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--bg);
+    background: var(--bg-secondary);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--brand-lighter);
+    background: #d4d4d8;
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
@@ -127,181 +130,30 @@
 
   /* Selection */
   ::selection {
-    background: rgba(79, 110, 247, 0.3);
+    background: var(--brand-secondary);
     color: var(--text-primary);
   }
 }
 
 /* ─── Animations ───────────────────────────────────────────────────────── */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
+@keyframes shimmer-bar {
+  0% {
+    background-position: 200% 0;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  100% {
+    background-position: -200% 0;
   }
-}
-
-@keyframes fadeInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes fadeInRight {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px var(--brand-glow); }
-  50% { box-shadow: 0 0 40px rgba(79, 110, 247, 0.3); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-}
-
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* Intro loader */
-@keyframes loader-bar {
-  0% { width: 0%; }
-  100% { width: 100%; }
-}
-
-@keyframes loader-fade-out {
-  0% { opacity: 1; }
-  100% { opacity: 0; pointer-events: none; }
 }
 
 /* ─── Utility Classes ──────────────────────────────────────────────────── */
 @layer utilities {
-  /* Animations */
-  .animate-fade-in-up {
-    animation: fadeInUp 0.6s ease forwards;
-  }
-  .animate-fade-in {
-    animation: fadeIn 0.5s ease forwards;
-  }
-
-  /* Scroll reveal (see src/components/animations/Reveal.tsx) */
-  .reveal {
-    opacity: 0;
-  }
-  .reveal-visible {
-    animation-name: fadeInUp;
-    animation-duration: 0.6s;
-    animation-timing-function: ease;
-    animation-fill-mode: both;
-  }
-  .reveal-visible[data-reveal="left"] {
-    animation-name: fadeInLeft;
-  }
-  .reveal-visible[data-reveal="right"] {
-    animation-name: fadeInRight;
-  }
-  .animate-float {
-    animation: float 4s ease-in-out infinite;
-  }
-  .animate-pulse-glow {
-    animation: pulse-glow 3s ease-in-out infinite;
-  }
-  .animate-gradient {
-    animation: gradient-shift 6s ease infinite;
-  }
-  .animate-blink {
-    animation: blink 1s step-end infinite;
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
-  /* Shimmer text */
-  .text-shimmer {
-    background: linear-gradient(
-      90deg,
-      var(--brand-accent),
-      #a78bfa,
-      var(--brand-accent)
-    );
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: shimmer 3s linear infinite;
-  }
-
-  /* Glass effect */
-  .glass {
-    background: rgba(15, 21, 53, 0.6);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--border-subtle);
-  }
-
-  .glass-strong {
-    background: rgba(10, 14, 38, 0.85);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid var(--border-subtle);
-  }
-
-  /* Gradient backgrounds */
-  .bg-brand-gradient {
-    background: linear-gradient(135deg, var(--bg) 0%, var(--brand) 60%, var(--bg) 100%);
-  }
-
-  .bg-hero-gradient {
-    background: radial-gradient(
-      ellipse 80% 60% at 50% 0%,
-      rgba(79, 110, 247, 0.12) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 40% 40% at 80% 20%,
-      rgba(167, 139, 250, 0.06) 0%,
-      transparent 60%
-    ),
-    var(--bg);
-  }
-
-  /* Section spacing — matches the reference site's py-20 / md:py-32 rhythm. */
   .section-padding {
     padding-top: 5rem;
     padding-bottom: 5rem;
@@ -309,50 +161,23 @@
 
   @media (min-width: 768px) {
     .section-padding {
-      padding-top: 7rem;
-      padding-bottom: 7rem;
+      padding-top: 6.5rem;
+      padding-bottom: 6.5rem;
     }
   }
 
-  /* Loading skeleton bars (loading.tsx, README fallback) */
   .skeleton-bar {
     background: linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.04),
-      rgba(255, 255, 255, 0.1),
-      rgba(255, 255, 255, 0.04)
+      #f4f4f5,
+      #e4e4e7,
+      #f4f4f5
     );
     background-size: 200% 100%;
-    border-radius: 0.5rem;
+    border-radius: 0.375rem;
     animation: shimmer-bar 1.4s ease-in-out infinite;
   }
 
-  @keyframes shimmer-bar {
-    0% {
-      background-position: 200% 0;
-    }
-    100% {
-      background-position: -200% 0;
-    }
-  }
-
-  /* Card hover glow */
-  .card-hover {
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-  }
-  .card-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 60px rgba(79, 110, 247, 0.15);
-    border-color: var(--border-accent);
-  }
-
-  /* Grid dot background */
-  .bg-grid {
-    background-image: radial-gradient(circle, rgba(79, 110, 247, 0.12) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-
-  /* Respect reduced motion */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -365,9 +190,6 @@
 }
 
 /* ─── Custom cursor ──────────────────────────────────────────────────────── */
-/* The `html.custom-cursor` class is only added by CustomCursor.tsx after it
-   activates (fine pointer + no reduced-motion preference). If it never
-   activates, the native cursor stays exactly as it is. */
 html.custom-cursor,
 html.custom-cursor * {
   cursor: none !important;
@@ -397,12 +219,11 @@ html.custom-cursor [contenteditable="true"] {
   position: absolute;
   top: 0;
   left: 0;
-  width: 7px;
-  height: 7px;
-  margin: -3.5px 0 0 -3.5px;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
   border-radius: 9999px;
   background: var(--brand-accent);
-  box-shadow: 0 0 10px rgba(79, 110, 247, 0.55);
   transition: opacity 0.18s ease;
 }
 
@@ -416,12 +237,12 @@ html.custom-cursor [contenteditable="true"] {
   position: absolute;
   top: 0;
   left: 0;
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border: 1.5px solid rgba(79, 110, 247, 0.5);
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1.5px solid rgba(236, 72, 153, 0.45);
   border-radius: 9999px;
-  background: rgba(79, 110, 247, 0.05);
+  background: rgba(252, 231, 243, 0.25);
   box-sizing: border-box;
   transition:
     transform 0.18s ease,
@@ -431,14 +252,15 @@ html.custom-cursor [contenteditable="true"] {
 
 .custom-cursor-root[data-state="active"] .cursor-ring-body,
 .custom-cursor-root[data-state="label"] .cursor-ring-body {
-  transform: scale(1.55);
-  border-color: rgba(79, 110, 247, 0.85);
-  background: rgba(79, 110, 247, 0.12);
+  transform: scale(1.5);
+  border-color: var(--brand-accent);
+  background: rgba(252, 231, 243, 0.65);
 }
 
 .custom-cursor-root[data-state="label"] .cursor-ring-body {
-  transform: scale(1.9);
-  background: rgba(17, 28, 68, 0.55);
+  transform: scale(1.85);
+  background: rgba(24, 24, 27, 0.88);
+  border-color: var(--brand-accent);
 }
 
 .custom-cursor-root[data-state="active"] .cursor-dot,
@@ -451,13 +273,13 @@ html.custom-cursor [contenteditable="true"] {
   top: 0;
   left: 0;
   transform: translate(-50%, -50%);
-  font-family: var(--font-heading), var(--font-sans), sans-serif;
-  font-size: 10px;
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--text-primary);
+  color: #ffffff;
   opacity: 0;
   transition: opacity 0.15s ease;
 }
@@ -467,10 +289,8 @@ html.custom-cursor [contenteditable="true"] {
 }
 
 /* ─── README article (react-markdown output) ─────────────────────────────── */
-/* Plain CSS on purpose: it renders below Tailwind's preflight but is written
-   outside @layer, so it wins over element resets without extra utilities. */
 .md-article {
-  color: var(--text-secondary);
+  color: #3f3f46;
   font-size: 1rem;
   line-height: 1.75;
   overflow-wrap: break-word;
@@ -489,61 +309,62 @@ html.custom-cursor [contenteditable="true"] {
 .md-h4 {
   scroll-margin-top: 6rem;
   color: var(--text-primary);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .md-h2 {
-  margin-top: 2.75rem;
+  margin-top: 2.5rem;
   margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-subtle);
   font-size: 1.375rem;
   line-height: 1.3;
 }
 
 .md-h3 {
-  margin-top: 2rem;
+  margin-top: 1.85rem;
   margin-bottom: 0.5rem;
-  font-size: 1.1875rem;
+  font-size: 1.15rem;
 }
 
 .md-h4 {
-  margin-top: 1.75rem;
+  margin-top: 1.5rem;
   margin-bottom: 0.5rem;
-  font-size: 1.0625rem;
-  font-weight: 700;
+  font-size: 1.025rem;
 }
 
 @media (min-width: 640px) {
   .md-h2 {
-    font-size: 1.625rem;
+    font-size: 1.5rem;
   }
   .md-h3 {
-    font-size: 1.3125rem;
+    font-size: 1.25rem;
   }
 }
 
 .md-article strong {
   color: var(--text-primary);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .md-article a.md-link {
-  color: var(--brand-accent);
+  color: var(--brand-accent-hover);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(79, 110, 247, 0.4);
+  text-decoration-color: rgba(236, 72, 153, 0.4);
   transition:
     color 0.15s ease,
     text-decoration-color 0.15s ease;
 }
 
 .md-article a.md-link:hover {
-  color: var(--brand-lighter);
+  color: var(--text-primary);
   text-decoration-color: currentColor;
 }
 
 .md-article ul,
 .md-article ol {
-  margin-top: 1rem;
+  margin-top: 0.875rem;
   padding-left: 1.5rem;
 }
 
@@ -556,7 +377,7 @@ html.custom-cursor [contenteditable="true"] {
 }
 
 .md-article li {
-  margin-top: 0.5rem;
+  margin-top: 0.45rem;
 }
 
 .md-article li::marker {
@@ -565,16 +386,17 @@ html.custom-cursor [contenteditable="true"] {
 
 .md-article li > ul,
 .md-article li > ol {
-  margin-top: 0.5rem;
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
 }
 
 .md-article blockquote {
   margin-top: 1.25rem;
   padding: 0.875rem 1.125rem;
-  border-left: 3px solid var(--border-accent);
-  border-radius: 0 0.75rem 0.75rem 0;
-  background: rgba(79, 110, 247, 0.07);
-  color: var(--text-secondary);
+  border-left: 3px solid var(--brand-accent);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: #fdf2f8;
+  color: #52525b;
   font-style: italic;
 }
 
@@ -587,7 +409,7 @@ html.custom-cursor [contenteditable="true"] {
 }
 
 .md-article hr {
-  margin-top: 2.25rem;
+  margin-top: 2rem;
   border: 0;
   height: 1px;
   background: var(--border-subtle);
@@ -598,68 +420,28 @@ html.custom-cursor [contenteditable="true"] {
   margin-top: 1.25rem;
   max-width: 100%;
   height: auto;
-  border-radius: 0.75rem;
+  border-radius: 0.625rem;
   border: 1px solid var(--border-subtle);
   background: var(--bg-secondary);
 }
 
 .md-article :not(pre) > code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.875em;
-  padding: 0.15em 0.4em;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.15em 0.45em;
   border-radius: 0.375rem;
-  border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.05);
-  color: #b9c6ff;
+  border: 1px solid #fbcfe8;
+  background: #fdf2f8;
+  color: #be185d;
   overflow-wrap: break-word;
-}
-
-.md-code-block {
-  position: relative;
-  margin-top: 1.25rem;
-  border-radius: 0.75rem;
-  border: 1px solid var(--border-subtle);
-  background: #05081a;
-  overflow: hidden;
-}
-
-.md-code-block pre {
-  overflow-x: auto;
-  padding: 1.125rem 1.125rem 1.125rem;
-}
-
-.md-code-block code {
-  display: block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.8125rem;
-  line-height: 1.7;
-  color: #d5ddff;
-  white-space: pre;
-  tab-size: 2;
-}
-
-.md-code-block pre::-webkit-scrollbar {
-  height: 6px;
-}
-
-.md-code-lang {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.875rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  pointer-events: none;
 }
 
 .md-table-wrap {
   margin-top: 1.25rem;
   overflow-x: auto;
-  border-radius: 0.75rem;
+  border-radius: 0.625rem;
   border: 1px solid var(--border-subtle);
+  background: var(--bg);
 }
 
 .md-table-wrap table {
@@ -678,8 +460,8 @@ html.custom-cursor [contenteditable="true"] {
 
 .md-table-wrap th {
   color: var(--text-primary);
-  font-weight: 700;
-  background: rgba(255, 255, 255, 0.03);
+  font-weight: 600;
+  background: var(--bg-secondary);
 }
 
 .md-table-wrap tr:last-child td {

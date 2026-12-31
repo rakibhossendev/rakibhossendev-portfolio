@@ -1,68 +1,46 @@
 "use client"
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import type { ReactNode } from "react"
+import { motion } from "motion/react"
 import { cn } from "@/src/lib/utils"
 
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)"
-
-function subscribeReducedMotion(callback: () => void) {
-  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY)
-  mediaQuery.addEventListener("change", callback)
-  return () => mediaQuery.removeEventListener("change", callback)
-}
-
-function getReducedMotion() {
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches
-}
-
 interface RevealProps {
-  children: React.ReactNode
-  /** Animation delay in ms (for staggering grids) */
+  children: ReactNode
+  /** Animation delay in ms */
   delay?: number
-  /** Slide-in direction; animates once when scrolled into view */
-  direction?: "up" | "left" | "right"
+  /** Slide-in direction */
+  direction?: "up" | "left" | "right" | "none"
   className?: string
 }
 
-export function Reveal({ children, delay = 0, direction = "up", className }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [inView, setInView] = useState(false)
-  const prefersReducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotion,
-    () => false // SSR: assume no preference; effect below handles the client
-  )
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el || prefersReducedMotion) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setInView(true)
-            observer.unobserve(entry.target) // reveal once, ever
-          }
-        }
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
-    )
-
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [prefersReducedMotion])
-
-  const visible = inView || prefersReducedMotion
+export function Reveal({
+  children,
+  delay = 0,
+  direction = "up",
+  className,
+}: RevealProps) {
+  const initialOffset =
+    direction === "up"
+      ? { y: 24, x: 0 }
+      : direction === "left"
+        ? { x: -24, y: 0 }
+        : direction === "right"
+          ? { x: 24, y: 0 }
+          : { x: 0, y: 0 }
 
   return (
-    <div
-      ref={ref}
-      data-reveal={direction}
-      className={cn("reveal", visible && "reveal-visible", className)}
-      style={visible && delay > 0 ? { animationDelay: `${delay}ms` } : undefined}
+    <motion.div
+      initial={{ opacity: 0, ...initialOffset }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{
+        duration: 0.55,
+        delay: delay / 1000,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={cn(className)}
     >
       {children}
-    </div>
+    </motion.div>
   )
 }

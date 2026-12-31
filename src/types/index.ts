@@ -3,33 +3,58 @@ export interface Project {
   /** URL segment for the detail route: /projects/[slug] */
   slug: string
   title: string
-  /** Card copy. Keep to ~2–3 lines; the README carries the full documentation. */
+  category?: string
+  role?: string
   shortDescription: string
-  /** Longer intro used on the detail page when the GitHub README is unavailable. */
   fullDescription: string
+  highlights?: string[]
   image: string
   gallery?: string[]
   technologies: string[]
   liveUrl?: string
   githubUrl?: string
-  /**
-   * Optional explicit README link (GitHub blob or raw URL). When omitted the
-   * README is resolved automatically from `githubUrl`.
-   */
   readmeUrl?: string
   featured: boolean
 }
+
+export type SkillProficiency =
+  | "Experienced"
+  | "Working Knowledge"
+  | "Currently Exploring"
 
 export interface Skill {
   name: string
   icon: string
   category: SkillCategory
+  proficiency: SkillProficiency
+  note?: string
 }
 
 export type SkillCategory =
-  | "Programming Languages"
-  | "Frameworks, Libraries & Tools"
-  | "Databases"
+  | "Languages"
+  | "Backend Engineering"
+  | "Databases & Data Engineering"
+  | "Frontend Engineering"
+  | "Payment & Auth Integrations"
+  | "Tools & Infrastructure"
+
+export interface ExperienceItem {
+  id: string
+  role: string
+  context: string
+  location: string
+  summary: string
+  highlights: string[]
+  technologies: string[]
+}
+
+export interface EducationAchievementItem {
+  id: string
+  type: "Education" | "Achievement"
+  title: string
+  subtitle: string
+  description: string
+}
 
 export interface Blog {
   id: string
@@ -44,6 +69,7 @@ export interface Blog {
 export interface PersonalInfo {
   name: string
   role: string
+  headlineRole: string
   shortBio: string
   fullBio: string[]
   email: string

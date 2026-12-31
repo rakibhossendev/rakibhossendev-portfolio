@@ -4,14 +4,15 @@ import type { ReadmeStatus } from "@/src/lib/github"
 
 interface ReadmeUnavailableProps {
   status: ReadmeStatus
-  /** Direct link to the README on GitHub, shown as the recovery action. */
   readmeUrl: string
   repoUrl?: string
-  /** Project metadata used as the visible content while the README is absent. */
   description: string
 }
 
-const COPY: Record<Exclude<ReadmeStatus, "ok">, { title: string; body: string }> = {
+const COPY: Record<
+  Exclude<ReadmeStatus, "ok">,
+  { title: string; body: string }
+> = {
   "not-found": {
     title: "No README found",
     body: "This repository doesn't have a README.md yet, so there is no generated documentation to show.",
@@ -26,10 +27,6 @@ const COPY: Record<Exclude<ReadmeStatus, "ok">, { title: string; body: string }>
   },
 }
 
-/**
- * Friendly fallback when a README can't be displayed: explains the reason,
- * links to the real README, and still shows the project's own description.
- */
 export function ReadmeUnavailable({
   status,
   readmeUrl,
@@ -42,7 +39,7 @@ export function ReadmeUnavailable({
     <div>
       {copy && (
         <div
-          className="flex flex-col gap-3 rounded-2xl border border-[var(--border-accent)]/60 bg-[var(--brand-accent)]/5 p-5 sm:flex-row sm:items-start"
+          className="flex flex-col gap-3 rounded-xl border border-[var(--border-accent)] bg-[var(--brand-secondary)]/50 p-5 sm:flex-row sm:items-start"
           role="status"
         >
           <AlertTriangle className="h-5 w-5 shrink-0 text-[var(--brand-accent)]" />
@@ -58,7 +55,7 @@ export function ReadmeUnavailable({
                 href={readmeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-accent)] px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-[var(--brand-lighter)]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--brand-accent)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--brand-accent-hover)]"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 Open README on GitHub
@@ -68,7 +65,7 @@ export function ReadmeUnavailable({
                   href={repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-4 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-all hover:border-[var(--border-accent)] hover:text-[var(--text-primary)]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-accent)]"
                 >
                   <GithubIcon className="h-3.5 w-3.5" />
                   Repository

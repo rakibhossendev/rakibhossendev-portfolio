@@ -4,10 +4,10 @@ import { SearchX, ArrowLeft, Home } from "lucide-react"
 export default function ProjectNotFound() {
   return (
     <div className="mx-auto flex min-h-[60vh] w-full max-w-xl flex-col items-center justify-center px-4 text-center">
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--border-accent)] bg-[var(--bg-card)]">
+      <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--brand-secondary)]">
         <SearchX className="h-8 w-8 text-[var(--brand-accent)]" />
       </div>
-      <h1 className="mt-6 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+      <h1 className="mt-6 font-heading text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
         Project not found
       </h1>
       <p className="mt-3 text-[var(--text-secondary)]">
@@ -17,14 +17,14 @@ export default function ProjectNotFound() {
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-accent)] px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-[var(--brand-lighter)] hover:shadow-[0_0_20px_rgba(79,110,247,0.3)]"
+          className="inline-flex items-center gap-2 rounded-xl bg-[var(--brand-accent)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-accent-hover)]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to projects
         </Link>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-all hover:border-[var(--border-accent)]"
+          className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-accent)]"
         >
           <Home className="h-4 w-4" />
           Home

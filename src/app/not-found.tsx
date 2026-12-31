@@ -4,13 +4,14 @@ import { Home, AlertTriangle } from "lucide-react"
 export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg)] px-4 text-center">
-      <div className="absolute inset-0 bg-grid opacity-10" />
-      <div className="relative flex flex-col items-center gap-6">
-        <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-[var(--border-accent)] bg-[var(--bg-card)]">
-          <AlertTriangle className="h-10 w-10 text-[var(--brand-accent)]" />
+      <div className="flex flex-col items-center gap-6">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--brand-secondary)]">
+          <AlertTriangle className="h-8 w-8 text-[var(--brand-accent)]" />
         </div>
         <div>
-          <h1 className="text-7xl font-black text-shimmer">404</h1>
+          <h1 className="font-heading text-6xl font-extrabold text-[var(--brand-accent)]">
+            404
+          </h1>
           <p className="mt-2 text-xl font-semibold text-[var(--text-primary)]">
             Page not found
           </p>
@@ -20,7 +21,7 @@ export default function NotFound() {
         </div>
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-xl bg-[var(--brand-accent)] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[var(--brand-lighter)] hover:shadow-[0_0_20px_rgba(79,110,247,0.3)]"
+          className="flex items-center gap-2 rounded-xl bg-[var(--brand-accent)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-accent-hover)]"
         >
           <Home className="h-4 w-4" />
           Back to Home

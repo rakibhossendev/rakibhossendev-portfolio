@@ -13,36 +13,31 @@ export function SectionHeader({
   title,
   description,
   icon,
-  centered = true,
+  centered = false,
 }: SectionHeaderProps) {
   return (
-    <div className={["flex flex-col gap-3", centered ? "items-center text-center" : "items-start"].join(" ")}>
+    <div
+      className={[
+        "flex flex-col gap-2.5",
+        centered ? "items-center text-center" : "items-start text-left",
+      ].join(" ")}
+    >
       {eyebrow && (
-        <div className="flex items-center gap-2">
-          {icon && (
-            <span className="text-[var(--brand-accent)]" aria-hidden="true">
-              {icon}
-            </span>
-          )}
-          <span className="text-xs font-semibold uppercase tracking-widest text-[var(--brand-accent)] md:text-sm">
-            {eyebrow}
-          </span>
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-secondary)] px-3 py-1 text-xs font-semibold text-[var(--brand-accent-hover)]">
+          {icon && <span aria-hidden="true">{icon}</span>}
+          <span>{eyebrow}</span>
         </div>
       )}
-      <h2 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl md:text-5xl">
+
+      <h2 className="font-heading text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
         {title}
       </h2>
+
       {description && (
-        <p className="max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+        <p className="max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
           {description}
         </p>
       )}
-      {/* Decorative underline */}
-      <div className="mt-1 flex items-center gap-1.5">
-        <div className="h-1 w-12 rounded-full bg-[var(--brand-accent)]" />
-        <div className="h-1 w-4 rounded-full bg-[var(--brand-accent)] opacity-50" />
-        <div className="h-1 w-2 rounded-full bg-[var(--brand-accent)] opacity-25" />
-      </div>
     </div>
   )
 }
