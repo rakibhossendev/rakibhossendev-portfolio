@@ -1,28 +1,32 @@
 import {
+  siBetterauth,
   siBootstrap,
   siCss,
+  siDocker,
+  siExpress,
   siFlask,
+  siGit,
+  siGithub,
   siJavascript,
-  siBetterauth,
+  siLinux,
   siMongodb,
   siMysql,
-  siNodedotjs,
   siNextdotjs,
+  siNodedotjs,
+  siPostgresql,
   siPython,
   siReact,
+  siShadcnui,
   siSqlalchemy,
   siSqlite,
+  siStripe,
   siTailwindcss,
   siTypescript,
+  siVercel,
 } from "simple-icons"
 
 type SimpleIcon = { path: string; hex: string }
 
-/**
- * Official brand logo + brand color from the `simple-icons` package.
- * Keys are normalized names (see `normalize`); slugs use "dotjs" for ".js",
- * so display names get both forms as aliases.
- */
 const icons: Record<string, SimpleIcon> = {
   typescript: siTypescript,
   python: siPython,
@@ -31,6 +35,8 @@ const icons: Record<string, SimpleIcon> = {
   reactjs: siReact,
   nodejs: siNodedotjs,
   nodedotjs: siNodedotjs,
+  express: siExpress,
+  expressjs: siExpress,
   nextjs: siNextdotjs,
   nextdotjs: siNextdotjs,
   flask: siFlask,
@@ -39,56 +45,69 @@ const icons: Record<string, SimpleIcon> = {
   sqlalchemy: siSqlalchemy,
   sqlite: siSqlite,
   mysql: siMysql,
+  postgresql: siPostgresql,
   mongodb: siMongodb,
+  mongodbatlas: siMongodb,
   bootstrap: siBootstrap,
   css: siCss,
+  stripe: siStripe,
+  shadcnui: siShadcnui,
+  git: siGit,
+  github: siGithub,
+  vercel: siVercel,
+  docker: siDocker,
+  linux: siLinux,
 }
 
 /**
- * Brand colors adjusted for legibility on this site's dark navy background
- * (`--bg: #070b1a`). Everything not listed here keeps its official brand hex.
+ * Brand colors tuned for crisp contrast on pure white (`#FFFFFF`) surfaces.
  */
 const colorOverrides: Record<string, string> = {
-  // Official black is invisible on dark cards — use the site's text color.
-  nextjs: "var(--text-primary)",
-  nextdotjs: "var(--text-primary)",
-  // Official #663399 is too dark on navy.
-  css: "#A98BE8",
-  // Official #D71F00 is too dark on navy.
-  sqlalchemy: "#F4674A",
-  // Official #3776AB is dim on navy.
-  python: "#5A9BD5",
-  // Official #003B57 is invisible on navy.
-  sqlite: "#7BAEDB",
+  nextjs: "#18181B",
+  nextdotjs: "#18181B",
+  flask: "#18181B",
+  express: "#18181B",
+  expressjs: "#18181B",
+  github: "#18181B",
+  vercel: "#18181B",
+  shadcnui: "#18181B",
+  betterauth: "#18181B",
+  linux: "#18181B",
+  javascript: "#CA8A04",
+  mongodb: "#13AA52",
+  mongodbatlas: "#00684A",
+  tailwindcss: "#0284C7",
+  react: "#0284C7",
+  reactjs: "#0284C7",
+  nodejs: "#16A34A",
+  nodedotjs: "#16A34A",
 }
 
-/** Normalize a display name ("Node.js", "Tailwind Css", "better-auth") to a slug key. */
 function normalize(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]/g, "")
 }
 
 interface TechIconProps {
-  /** Display name or slug of the technology, e.g. "Next.js", "Tailwind CSS". */
   name: string
   className?: string
 }
 
-/** Real brand logo (from `simple-icons`) colored to fit the dark theme; falls back to a letter badge. */
 export function TechIcon({ name, className = "h-4 w-4" }: TechIconProps) {
-  const icon = icons[normalize(name)]
+  const key = normalize(name)
+  const icon = icons[key]
 
   if (!icon) {
     return (
       <span
-        className={`flex items-center justify-center font-bold text-[var(--brand-accent)] ${className}`}
+        className={`flex items-center justify-center font-mono text-[10px] font-bold text-[var(--brand-accent)] ${className}`}
         aria-hidden="true"
       >
-        {name.charAt(0).toUpperCase()}
+        {name.slice(0, 2).toUpperCase()}
       </span>
     )
   }
 
-  const color = colorOverrides[normalize(name)] ?? `#${icon.hex}`
+  const color = colorOverrides[key] ?? `#${icon.hex}`
 
   return (
     <svg

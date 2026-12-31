@@ -1,9 +1,8 @@
-/** Placeholder shown while a repository README is being retrieved. */
 export function ReadmeSkeleton() {
   return (
     <div className="md-article" aria-busy="true" aria-live="polite">
-      <div className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
-        <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[var(--border-accent)] border-t-transparent" />
+      <div className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+        <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[var(--brand-accent)] border-t-transparent" />
         Loading README from GitHub…
       </div>
 

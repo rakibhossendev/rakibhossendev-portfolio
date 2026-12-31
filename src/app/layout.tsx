@@ -1,12 +1,9 @@
 import type { Metadata } from "next"
-import { Inter, Montserrat } from "next/font/google"
+import { Inter, Montserrat, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import { personal } from "@/src/data/personal"
 import { CustomCursor } from "@/src/components/animations/CustomCursor"
 
-// Self-hosted at build time by next/font — no runtime requests to Google.
-// Inter for body copy, Montserrat for headings (matches the reference site's
-// pairing). Both expose CSS variables consumed in src/app/globals.css.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -19,6 +16,12 @@ const montserrat = Montserrat({
   display: "swap",
 })
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+})
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://rakibhossen.dev"),
   title: {
@@ -28,15 +31,17 @@ export const metadata: Metadata = {
   description: personal.shortBio,
   keywords: [
     "Full Stack Developer",
-    "React Developer",
-    "Next.js Developer",
+    "Software Engineer",
     "TypeScript",
+    "Next.js",
     "Node.js",
-    "Python Developer",
+    "Python",
+    "Flask",
+    "MongoDB",
+    "MongoDB Atlas",
+    "MySQL",
     "Bangladesh Developer",
     "Rakib Hossen",
-    "Portfolio",
-    "Web Developer",
   ],
   authors: [{ name: personal.name }],
   creator: personal.name,
@@ -76,7 +81,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${montserrat.variable}`}
+      className={`${inter.variable} ${montserrat.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-[var(--bg)] text-[var(--text-primary)] antialiased">
         <CustomCursor />

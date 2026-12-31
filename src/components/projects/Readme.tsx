@@ -1,8 +1,10 @@
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import type { ReactNode } from "react"
-import { createSlugger } from "@/src/lib/markdown"
+import { createSlugger, nodeText } from "@/src/lib/markdown"
 import type { RepoRef } from "@/src/lib/github"
+import { CodeBlock } from "@/src/components/projects/CodeBlock"
+import { MermaidDiagram } from "@/src/components/projects/MermaidDiagram"
 
 interface ReadmeProps {
   markdown: string
@@ -20,7 +22,6 @@ function isAbsolute(href: string): boolean {
   return /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith("//")
 }
 
-/** Relative → absolute against `base`, never throwing on odd input. */
 function resolveUrl(href: string, base: string): string {
   try {
     return new URL(href, base).href
@@ -29,31 +30,13 @@ function resolveUrl(href: string, base: string): string {
   }
 }
 
-/** `pre > code` blocks get a language badge and horizontal scrolling. */
-function CodeBlock({ lang, children }: { lang?: string; children?: ReactNode }) {
-  return (
-    <div className="md-code-block">
-      {lang && <span className="md-code-lang">{lang}</span>}
-      <pre>
-        <code>{children}</code>
-      </pre>
-    </div>
-  )
-}
-
 /**
- * Renders a GitHub README as server-side React (react-markdown builds React
- * elements directly — raw HTML in the markdown is never injected into the
- * page, so no separate sanitization pass is needed).
- *
- * Relative links resolve to the repository's `blob` URLs, relative images to
- * `raw.githubusercontent.com`.
+ * Renders a GitHub README as server-side React with GFM support,
+ * Prism syntax highlighting for code blocks, and client-side Mermaid
+ * diagram rendering for ```mermaid blocks.
  */
 export function Readme({ markdown, repo, branch }: ReadmeProps) {
-  // Shared with `extractHeadings` so the table of contents matches the ids
-  // rendered here, including duplicate-heading suffixes.
   const slug = createSlugger()
-
   const blobBase = BLOB_BASE(repo, branch)
   const rawBase = RAW_BASE(repo, branch)
 
@@ -62,8 +45,6 @@ export function Readme({ markdown, repo, branch }: ReadmeProps) {
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
-          // The page already shows the project title as its h1; leftover h1s
-          // in the README are demoted. Only h2–h4 allocate TOC ids.
           h1: ({ children }) => <h2 className="md-h2">{children}</h2>,
           h2: ({ children }) => (
             <h2 id={slug(children)} className="md-h2">
@@ -112,15 +93,21 @@ export function Readme({ markdown, repo, branch }: ReadmeProps) {
             const child = Array.isArray(children) ? children[0] : children
             const className =
               child && typeof child === "object" && "props" in child
-                ? ((child as { props?: { className?: string } }).props?.className ??
-                  "")
+                ? ((child as { props?: { className?: string } }).props
+                    ?.className ?? "")
                 : ""
             const lang = /language-([\w+-]+)/.exec(className)?.[1]
-            const code =
+            const rawNode =
               child && typeof child === "object" && "props" in child
                 ? (child as { props?: { children?: ReactNode } }).props?.children
                 : children
-            return <CodeBlock lang={lang}>{code}</CodeBlock>
+            const codeText = nodeText(rawNode)
+
+            if (lang?.toLowerCase() === "mermaid") {
+              return <MermaidDiagram chart={codeText} />
+            }
+
+            return <CodeBlock code={codeText} lang={lang} />
           },
           table: ({ children }) => (
             <div className="md-table-wrap">
